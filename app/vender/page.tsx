@@ -205,6 +205,8 @@ export default function VenderPage() {
   const enviarAWhatsApp = (numero: string) => {
     const mensaje = buildWhatsappMessage();
     const url = "https://wa.me/" + numero + "?text=" + mensaje;
+    // Píxel de Meta: formulario de venta enviado
+    window.fbq?.("track", "Lead");
     window.open(url, "_blank");
   };
 

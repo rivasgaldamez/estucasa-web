@@ -9,6 +9,7 @@ import {
 } from "@/lib/schema";
 import ScrollToTop from "@/components/ScrollToTop";
 import GoogleTranslate from "@/components/GoogleTranslate";
+import MetaPixel from "@/components/MetaPixel";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
@@ -135,6 +136,9 @@ export default function RootLayout({
             gtag('config', 'AW-608784098');
           `}
         </Script>
+
+        {/* Píxel de Meta (PageView + Contact en clics de WhatsApp) */}
+        <MetaPixel />
       </body>
     </html>
   );
