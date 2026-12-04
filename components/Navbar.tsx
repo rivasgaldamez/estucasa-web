@@ -11,7 +11,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
-import WhatsAppLink from "./WhatsAppLink";
 
 type NavbarProps = {
   variant?: "light" | "dark";
@@ -31,6 +30,7 @@ const navLinks: NavLink[] = [
   { href: "/blog", label: "Blog" },
   { href: "/preguntas-frecuentes", label: "Preguntas" },
   { href: "/asesores", label: "Asesores" },
+  { href: "/nosotros", label: "Nosotros" },
 ];
 
 export default function Navbar({ variant = "light" }: NavbarProps) {
@@ -50,6 +50,7 @@ export default function Navbar({ variant = "light" }: NavbarProps) {
     };
   }, []);
 
+  // Bloquear scroll del body cuando el menú móvil está abierto
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
 
@@ -99,7 +100,7 @@ export default function Navbar({ variant = "light" }: NavbarProps) {
           </Link>
 
           {/* MENÚ DESKTOP */}
-          <div className="hidden md:flex items-center gap-7 text-sm font-medium">
+          <div className="hidden md:flex items-center gap-6 text-sm font-medium">
             {navLinks.map((link) => {
               const Icon = link.icon;
 
@@ -116,18 +117,20 @@ export default function Navbar({ variant = "light" }: NavbarProps) {
             })}
           </div>
 
-          {/* ACCIONES DERECHA */}
+          {/* ACCIONES DERECHA: IDIOMA + WHATSAPP (desktop) + HAMBURGUESA (móvil) */}
           <div className="flex items-center gap-2 md:gap-3">
             <LanguageSwitcher />
 
-            <WhatsAppLink
+            <a
               href="https://wa.me/50379889533"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden md:inline-flex bg-brand-blue text-cream px-6 py-3.5 rounded-full text-sm font-medium items-center gap-2 border border-brand-blue hover:bg-brand-blue-deep transition-colors"
-              ariaLabel="Escribir por WhatsApp"
+              aria-label="Escribir por WhatsApp"
             >
-              <span>WhatsApp </span>
+              <span>WhatsApp</span>
               <ArrowUpRight size={14} />
-            </WhatsAppLink>
+            </a>
 
             <button
               type="button"
@@ -186,15 +189,17 @@ export default function Navbar({ variant = "light" }: NavbarProps) {
 
           {/* WHATSAPP */}
           <div className="px-8 pb-10">
-            <WhatsAppLink
+            <a
               href="https://wa.me/50379889533"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
               className="w-full bg-sun text-brand-blue-deep px-6 py-4 rounded-full text-base font-semibold inline-flex items-center justify-center gap-2"
-              ariaLabel="Escribir por WhatsApp"
+              aria-label="Escribir por WhatsApp"
             >
               <span>Escribinos por WhatsApp</span>
               <ArrowUpRight size={16} />
-            </WhatsAppLink>
+            </a>
           </div>
         </div>
       ) : null}
