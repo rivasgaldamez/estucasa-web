@@ -142,19 +142,26 @@ export default function HomeClient({ destacadas }: Props) {
               </p>
             </div>
 
-            <div className="reveal hidden lg:flex flex-col justify-center pt-12 pr-[180px] xl:pr-[200px]">
-              <div className="relative">
-                <div className="absolute -top-8 -left-2 display text-8xl text-sun opacity-60 leading-none select-none">
-                  &ldquo;
-                </div>
+            {/* QUIÉNES SOMOS (visible en móvil y desktop) */}
+            <div className="reveal flex flex-col justify-center lg:pt-12 lg:pr-[180px] xl:pr-[200px]">
+              <div className="relative max-w-[420px]">
+                <h2 className="eyebrow text-sun mb-3">Quiénes somos</h2>
 
-                <blockquote className="display text-3xl xl:text-4xl leading-tight text-ink relative pl-4">
-                  <span className="block">Tu casa</span>
-                  <span className="block">es el comienzo</span>
+                <p className="display text-3xl xl:text-4xl leading-tight text-ink mb-4">
+                  Inmobiliaria en El Salvador,{" "}
                   <span className="italic-display text-brand-blue">
-                    de tu historia.
+                    para vivir o invertir.
                   </span>
-                </blockquote>
+                </p>
+
+                <p className="text-sm leading-relaxed text-ink-soft">
+                  Somos una <strong>inmobiliaria en El Salvador</strong> con{" "}
+                  <strong>casas en venta</strong>, apartamentos, terrenos y
+                  locales comerciales en <strong>venta y alquiler</strong>, en
+                  San Salvador, La Libertad y todo el país. Asesoramos a familias
+                  que buscan su hogar y a <strong>inversionistas</strong> que
+                  buscan rentabilidad, desde la primera visita hasta la firma.
+                </p>
 
                 <div className="mt-6 pl-4 border-l-2 border-sun">
                   <div className="eyebrow text-ink-soft mb-1">
