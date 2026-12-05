@@ -11,6 +11,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import GoogleTranslate from "@/components/GoogleTranslate";
 import MetaPixel from "@/components/MetaPixel";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -139,6 +140,9 @@ export default function RootLayout({
 
         {/* Píxel de Meta (PageView + Contact en clics de WhatsApp) */}
         <MetaPixel />
+
+        {/* Vercel Web Analytics */}
+        <Analytics />
       </body>
     </html>
   );
