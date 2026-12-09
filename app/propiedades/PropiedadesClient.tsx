@@ -15,9 +15,9 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import WhatsAppLink from "@/components/WhatsAppLink";
 import Torogoz from "@/components/Torogoz";
 import { urlFor } from "@/lib/sanity";
+import { PAISES, getPais } from "@/lib/paises";
 
 type Props = {
   propiedades: any[];
@@ -35,6 +35,13 @@ const filtros = [
 export default function PropiedadesClient({ propiedades }: Props) {
   const [activeFiltro, setActiveFiltro] = useState<string>("todas");
   const [searchQuery, setSearchQuery] = useState("");
+  const [activePais, setActivePais] = useState<string>("todos");
+
+  // Solo muestra los países que tienen propiedades publicadas
+  const paisesDisponibles = useMemo(() => {
+    const codigos = new Set(propiedades.map((p) => p.pais || "SV"));
+    return Object.keys(PAISES).filter((c) => codigos.has(c));
+  }, [propiedades]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -64,6 +71,10 @@ export default function PropiedadesClient({ propiedades }: Props) {
   const filtered = useMemo(() => {
     let result = [...propiedades];
 
+    if (activePais !== "todos") {
+      result = result.filter((propiedad) => (propiedad.pais || "SV") === activePais);
+    }
+
     const filtroActivo = filtros.find((f) => f.match === activeFiltro);
 
     if (filtroActivo && filtroActivo.match !== "todas") {
@@ -84,12 +95,13 @@ export default function PropiedadesClient({ propiedades }: Props) {
           propiedad.titulo?.toLowerCase().includes(query) ||
           propiedad.zona?.nombre?.toLowerCase().includes(query) ||
           propiedad.zona?.municipio?.toLowerCase().includes(query) ||
-          propiedad.codigo?.toLowerCase().includes(query)
+          propiedad.codigo?.toLowerCase().includes(query) ||
+          getPais(propiedad.pais).nombre.toLowerCase().includes(query)
       );
     }
 
     return result;
-  }, [activeFiltro, searchQuery, propiedades]);
+  }, [activeFiltro, activePais, searchQuery, propiedades]);
 
   return (
     <div className="bg-cream text-ink min-h-screen">
@@ -117,8 +129,10 @@ export default function PropiedadesClient({ propiedades }: Props) {
               </h1>
 
               <p className="text-lg text-ink-soft max-w-[600px] font-light leading-relaxed">
-                Casas, apartamentos, terrenos y propiedades comerciales en todo
-                el pais. Filtra por tipo, alquiler o busca por zona.
+                Casas, apartamentos, terrenos y propiedades comerciales en venta
+                y alquiler en El Salvador
+                {paisesDisponibles.includes("GT") ? " y Guatemala" : ""}. Filtra
+                por pais, tipo o busca por zona.
               </p>
             </div>
 
@@ -139,6 +153,32 @@ export default function PropiedadesClient({ propiedades }: Props) {
 
       <section className="px-6 md:px-12 pb-10">
         <div className="max-w-[1440px] mx-auto">
+          {paisesDisponibles.length > 1 ? (
+            <div className="flex gap-2.5 overflow-x-auto pb-3 mb-2">
+              {[{ codigo: "todos", label: "🌎 Todos los paises" }]
+                .concat(
+                  paisesDisponibles.map((c) => ({
+                    codigo: c,
+                    label: `${PAISES[c].bandera} ${PAISES[c].nombre}`,
+                  }))
+                )
+                .map((p) => (
+                  <button
+                    key={p.codigo}
+                    type="button"
+                    onClick={() => setActivePais(p.codigo)}
+                    className={
+                      activePais === p.codigo
+                        ? "px-5 py-2.5 rounded-full text-sm font-medium border whitespace-nowrap bg-brand-blue text-cream border-brand-blue"
+                        : "px-5 py-2.5 rounded-full text-sm font-medium border whitespace-nowrap bg-cream text-ink border-black/10 hover:border-brand-blue transition-colors"
+                    }
+                  >
+                    <span>{p.label}</span>
+                  </button>
+                ))}
+            </div>
+          ) : null}
+
           <div className="flex gap-2.5 overflow-x-auto pb-3 mb-4">
             {filtros.map((filtro) => (
               <button
@@ -162,7 +202,7 @@ export default function PropiedadesClient({ propiedades }: Props) {
 
               <input
                 type="text"
-                placeholder="Busca por zona, codigo o titulo..."
+                placeholder="Busca por zona, pais, codigo o titulo..."
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 className="flex-1 bg-transparent outline-none px-3 py-2 text-sm"
@@ -200,7 +240,7 @@ export default function PropiedadesClient({ propiedades }: Props) {
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map((propiedad, index) => (
+              {filtered.map((propiedad) => (
                 <Link
                   key={propiedad._id}
                   href={`/propiedades/${propiedad.codigo}`}
@@ -211,10 +251,6 @@ export default function PropiedadesClient({ propiedades }: Props) {
                       <img
                         src={getImageUrl(propiedad.fotoPortada, 800, 600)}
                         alt={propiedad.titulo}
-                        width={800}
-                        height={600}
-                        loading={index < 3 ? "eager" : "lazy"}
-                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                       />
                     ) : null}
@@ -222,6 +258,13 @@ export default function PropiedadesClient({ propiedades }: Props) {
                     {propiedad.etiqueta ? (
                       <span className="absolute top-4 left-4 bg-cream text-ink px-2.5 py-1 rounded-full text-[10px] tracking-[0.15em] uppercase font-medium">
                         {propiedad.etiqueta}
+                      </span>
+                    ) : null}
+
+                    {(propiedad.pais || "SV") !== "SV" ? (
+                      <span className="absolute bottom-4 left-4 bg-brand-blue text-cream px-3 py-1 rounded-full text-[11px] font-medium">
+                        {getPais(propiedad.pais).bandera}{" "}
+                        {getPais(propiedad.pais).nombre}
                       </span>
                     ) : null}
 
@@ -249,6 +292,7 @@ export default function PropiedadesClient({ propiedades }: Props) {
                         {propiedad.zona.municipio
                           ? `, ${propiedad.zona.municipio}`
                           : ""}
+                        {`, ${getPais(propiedad.pais).nombre}`}
                       </span>
                     </div>
                   ) : null}
@@ -316,13 +360,15 @@ export default function PropiedadesClient({ propiedades }: Props) {
                 conectamos con opciones que se ajusten a tu caso.
               </p>
 
-              <WhatsAppLink
+              <a
                 href="https://wa.me/50379889533"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="bg-sun text-brand-blue-deep px-7 py-4 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:bg-sun-soft transition-colors"
               >
                 <span>Hablanos por WhatsApp</span>
                 <ArrowUpRight size={14} />
-              </WhatsAppLink>
+              </a>
             </div>
           </div>
         </div>

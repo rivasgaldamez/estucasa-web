@@ -96,7 +96,7 @@ export default defineType({
     defineField({
       name: "precio",
       title: "Precio (USD)",
-      description: "Sin comas ni puntos. Ej: 620000",
+      description: "Sin comas ni puntos. Ej: 620000. Siempre en dolares, tambien para Guatemala y Belice.",
       type: "number",
       group: "basico",
       validation: (Rule) => Rule.required().positive(),
@@ -154,8 +154,7 @@ export default defineType({
     defineField({
       name: "areaTerreno",
       title: "Area de terreno",
-      description:
-        "Solo el numero, tal como dice la escritura. La unidad se elige en el campo de abajo.",
+      description: "Solo el numero. La unidad se elige en el campo de abajo.",
       type: "number",
       group: "detalles",
       validation: (Rule) => Rule.min(0),
@@ -163,19 +162,20 @@ export default defineType({
 
     defineField({
       name: "unidadTerreno",
-      title: "Unidad del terreno",
+      title: "Unidad del area de terreno",
       description:
-        "En que unidad esta el numero de arriba. Si lo dejas vacio, el sitio muestra varas cuadradas (v2).",
+        "Si lo dejas vacio: v² en El Salvador, m² en Guatemala, acres en Belice.",
       type: "string",
       group: "detalles",
       options: {
         list: [
-          { title: "Varas cuadradas (v2)", value: "v2" },
-          { title: "Metros cuadrados (m2)", value: "m2" },
+          { title: "Varas cuadradas (v²)", value: "v²" },
+          { title: "Metros cuadrados (m²)", value: "m²" },
+          { title: "Manzanas", value: "mz" },
+          { title: "Acres", value: "acres" },
+          { title: "Pies cuadrados (ft²)", value: "ft²" },
         ],
-        layout: "radio",
       },
-      initialValue: "v2",
     }),
 
     defineField({
@@ -228,6 +228,22 @@ export default defineType({
     }),
 
     defineField({
+      name: "pais",
+      title: "Pais",
+      type: "string",
+      group: "ubicacion",
+      options: {
+        list: [
+          { title: "🇸🇻 El Salvador", value: "SV" },
+          { title: "🇬🇹 Guatemala", value: "GT" },
+          { title: "🇧🇿 Belice", value: "BZ" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "SV",
+    }),
+
+    defineField({
       name: "zona",
       title: "Zona",
       description: "Selecciona de las zonas que ya creaste",
@@ -277,6 +293,7 @@ export default defineType({
               title: "Foto",
               type: "image",
               options: { hotspot: true },
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
               validation: (Rule: any) => Rule.required(),
             }),
             defineField({
@@ -292,6 +309,7 @@ export default defineType({
               image: "image",
               label: "label",
             },
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             prepare(selection: any) {
               return {
                 title: selection.label || "(sin etiqueta)",
@@ -361,13 +379,15 @@ export default defineType({
       media: "fotoPortada",
       precio: "precio",
       estado: "estado",
+      pais: "pais",
     },
-    prepare({ title, subtitle, media, precio, estado }) {
+    prepare({ title, subtitle, media, precio, estado, pais }) {
       const precioTexto =
         typeof precio === "number" ? `$${precio.toLocaleString()}` : "Sin precio";
+      const bandera = pais === "GT" ? "🇬🇹 " : pais === "BZ" ? "🇧🇿 " : "";
 
       return {
-        title: title || "Sin titulo",
+        title: `${bandera}${title || "Sin titulo"}`,
         subtitle: `${subtitle || "Sin codigo"} - ${precioTexto} - ${
           estado || "Sin estado"
         }`,
