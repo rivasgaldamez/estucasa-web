@@ -6,4 +6,4 @@ import articulo from "./articulo";
 import infografia from "./infografia";
 import avisoCinta from "./avisoCinta";
 
-export const schemaTypes = [propiedad, articulo, asesor, zona, categoria, infografia];
+export const schemaTypes = [propiedad, articulo, asesor, zona, categoria, infografia, avisoCinta];
