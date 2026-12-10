@@ -131,7 +131,7 @@ body {
   to { transform: translateX(-50%); }
 }
 .cinta-fila {
-  animation: cinta-mover 40s linear infinite;
+  animation: cinta-mover 40s linear infinite !important;
 }
 /* Pausa al pasar el mouse, solo en computadora */
 @media (hover: hover) {
@@ -139,11 +139,9 @@ body {
     animation-play-state: paused;
   }
 }
-/* Si el teléfono tiene "reducir movimiento", se desliza con el dedo */
+/* Con "reducir movimiento" se sigue moviendo, pero más despacio */
 @media (prefers-reduced-motion: reduce) {
-  .cinta-fila { animation: none; }
-  .cinta-ventana {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+  .cinta-fila {
+    animation-duration: 70s !important;
   }
 }
