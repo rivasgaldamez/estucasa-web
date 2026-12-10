@@ -125,3 +125,17 @@ body {
     max-width: 110px;
   }
 }
+/* ===== Cinta Mercado en vivo ===== */
+@keyframes cinta-mover {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.cinta-fila {
+  animation: cinta-mover 40s linear infinite;
+}
+.cinta-mercado:hover .cinta-fila {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinta-fila { animation: none; }
+}

@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import Siguenos from "@/components/Siguenos";
 import { urlFor } from "@/lib/sanity";
+import CintaMercado from "@/components/CintaMercado";
 
 type Destacada = {
   _id: string;
@@ -113,6 +114,7 @@ export default function HomeClient({ destacadas }: Props) {
         </div>
 
         <div className="max-w-[1440px] mx-auto relative z-10">
+          <CintaMercado />
           <div className="flex justify-between items-center mb-14 flex-wrap gap-4">
             <div className="eyebrow text-sun animate-fade-up">
               <span className="text-ink-soft">SV - Edición</span> <span suppressHydrationWarning>{mesAnio}</span>
