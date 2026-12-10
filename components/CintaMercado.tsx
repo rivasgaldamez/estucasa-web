@@ -111,7 +111,7 @@ export default function CintaMercado() {
         <span className="sm:hidden">EN VIVO</span>
       </div>
 
-      <div className="overflow-hidden flex-1 py-3.5">
+            <div className="cinta-ventana overflow-hidden flex-1 py-3.5">
         <div
           className="cinta-fila flex w-max"
           style={{ animationDuration: `${duracion}s` }}

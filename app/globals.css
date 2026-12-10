@@ -133,9 +133,17 @@ body {
 .cinta-fila {
   animation: cinta-mover 40s linear infinite;
 }
-.cinta-mercado:hover .cinta-fila {
-  animation-play-state: paused;
+/* Pausa al pasar el mouse, solo en computadora */
+@media (hover: hover) {
+  .cinta-mercado:hover .cinta-fila {
+    animation-play-state: paused;
+  }
 }
+/* Si el teléfono tiene "reducir movimiento", se desliza con el dedo */
 @media (prefers-reduced-motion: reduce) {
   .cinta-fila { animation: none; }
+  .cinta-ventana {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
